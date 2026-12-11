@@ -167,6 +167,9 @@ function TubeRoundel() {
   return <img className="tube-roundel" src="/_89976894_89976893.jpg" alt="" />;
 }
 
+// Paddington The Musical (Original Cast Recording)
+const SPOTIFY_ALBUM_ID = "1b40xdcn5sMrYc2zppIYPy";
+
 const sections: {
   id: string;
   icon: string;
@@ -246,6 +249,23 @@ const sections: {
     icon: "🍟",
     title: "Nearest Kinza-friendly food spots",
     body: "Pre-theatre dinner and treat ideas close to the Savoy — coming soon.",
+  },
+  {
+    id: "music",
+    icon: "🎵",
+    title: "Get in the mood",
+    wide: true,
+    body: (
+      <iframe
+        className="spotify-embed"
+        title="Paddington The Musical (Original Cast Recording) on Spotify"
+        src={`https://open.spotify.com/embed/album/${SPOTIFY_ALBUM_ID}?utm_source=generator`}
+        width="100%"
+        height="560"
+        allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+        loading="lazy"
+      />
+    ),
   },
 ];
 

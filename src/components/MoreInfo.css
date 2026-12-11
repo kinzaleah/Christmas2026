@@ -141,6 +141,13 @@
   mix-blend-mode: multiply;
 }
 
+.spotify-embed {
+  display: block;
+  margin-top: 0.4rem;
+  border: 0;
+  border-radius: 12px;
+}
+
 .info__custom {
   margin-top: 1rem;
   padding-top: 0.9rem;
