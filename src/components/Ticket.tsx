@@ -111,6 +111,7 @@ export function Ticket({ details }: Props) {
             Please look after this ticket. Thank you.
             <span>Non-transferable · Marmalade sandwiches not supplied</span>
           </p>
+          <img className="ticket__wave" src="/paddington-waving.png" alt="" />
           <div className="ticket__barcode">
             <Barcode value={reference} />
             <span>{reference}</span>
