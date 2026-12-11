@@ -1,34 +1,27 @@
 ﻿import { useCallback, useState } from 'react'
+import { MoreInfo } from './components/MoreInfo'
 import { Present } from './components/Present'
 import { Snowfall } from './components/Snowfall'
 import { Ticket } from './components/Ticket'
 import { ticketDetails } from './ticketDetails'
 import './App.css'
 
+type View = 'present' | 'ticket' | 'info'
+
 export default function App() {
-  const [opened, setOpened] = useState(false)
-  const handleOpened = useCallback(() => setOpened(true), [])
+  const [view, setView] = useState<View>('present')
+  const handleOpened = useCallback(() => setView('ticket'), [])
+
+  const goTo = (next: View) => {
+    setView(next)
+    window.scrollTo({ top: 0 })
+  }
 
   return (
     <div className="app">
       <Snowfall />
 
-      {opened ? (
-        <main className="reveal">
-          <p className="reveal__heading">Surprise! You're off to see…</p>
-          <div className="reveal__ticket">
-            <Ticket details={ticketDetails} />
-          </div>
-          <div className="reveal__actions">
-            <button type="button" className="btn" onClick={() => window.print()}>
-              Print ticket
-            </button>
-            <button type="button" className="btn btn--ghost" onClick={() => setOpened(false)}>
-              Wrap it up again
-            </button>
-          </div>
-        </main>
-      ) : (
+      {view === 'present' && (
         <main className="landing">
           <h1 className="landing__title">Merry Christmas!</h1>
           <p className="landing__subtitle">There's a little something under the tree for you…</p>
@@ -36,6 +29,25 @@ export default function App() {
           <p className="landing__hint">Tap or click the present to unwrap it</p>
         </main>
       )}
+
+      {view === 'ticket' && (
+        <main className="reveal">
+          <p className="reveal__heading">Surprise! You're off to see…</p>
+          <div className="reveal__ticket">
+            <Ticket details={ticketDetails} />
+          </div>
+          <div className="reveal__actions">
+            <button type="button" className="btn" onClick={() => goTo('info')}>
+              More info
+            </button>
+            <button type="button" className="btn btn--ghost" onClick={() => goTo('present')}>
+              Wrap it up again
+            </button>
+          </div>
+        </main>
+      )}
+
+      {view === 'info' && <MoreInfo details={ticketDetails} onBack={() => goTo('ticket')} />}
     </div>
   )
 }
