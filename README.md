@@ -1,6 +1,6 @@
 ﻿# Christmas2026
 
-A little Christmas surprise: a Paddington-wrapped present that the recipient unwraps to reveal a ticket for **Paddington The Musical** at the Savoy Theatre (seats Q14, Q15 & Q16).
+A little Christmas surprise: a festive wrapped present that the recipient unwraps to reveal a ticket for **Paddington The Musical** at the Savoy Theatre (seats Q14, Q15 & Q16).
 
 Built with React + TypeScript + Vite.
 

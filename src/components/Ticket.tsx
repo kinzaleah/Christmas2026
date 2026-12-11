@@ -1,11 +1,36 @@
 import type { TicketDetails } from "../ticketDetails";
 import { Barcode } from "./Barcode";
+import { MarmaladeStamp } from "./MarmaladeStamp";
 import { PaddingtonBear } from "./PaddingtonBear";
 import "./Ticket.css";
 
 type Props = {
   details: TicketDetails;
 };
+
+/** Uppercases the title like the show logo, swapping the first "I" for a lowercase "ı" topped with a paw print. */
+function LogoTitle({ text }: { text: string }) {
+  const upper = text.toUpperCase();
+  const i = upper.indexOf("I");
+  if (i === -1) return <span aria-hidden="true">{upper}</span>;
+
+  return (
+    <span aria-hidden="true">
+      {upper.slice(0, i)}
+      <span className="ticket__title-i">
+        ı
+        <svg className="ticket__paw" viewBox="0 0 24 24">
+          <ellipse cx="12" cy="16" rx="6" ry="5" />
+          <ellipse cx="5" cy="9.5" rx="2.4" ry="3" />
+          <ellipse cx="9.5" cy="5.5" rx="2.4" ry="3" />
+          <ellipse cx="14.5" cy="5.5" rx="2.4" ry="3" />
+          <ellipse cx="19" cy="9.5" rx="2.4" ry="3" />
+        </svg>
+      </span>
+      {upper.slice(i + 1)}
+    </span>
+  );
+}
 
 export function Ticket({ details }: Props) {
   const {
@@ -23,7 +48,6 @@ export function Ticket({ details }: Props) {
     imageUrl,
   } = details;
   const seatLabels = seats.map((s) => `${row}${s}`);
-  const admit = seats.length;
 
   return (
     <article
@@ -32,7 +56,7 @@ export function Ticket({ details }: Props) {
     >
       <div className="ticket__main">
         <header className="ticket__venue">
-          <span className="ticket__venue-name">The {venue}</span>
+          <span className="ticket__venue-name">{venue}</span>
           <span className="ticket__venue-address">{address}</span>
         </header>
 
@@ -43,12 +67,15 @@ export function Ticket({ details }: Props) {
             ) : (
               <PaddingtonBear className="ticket__bear" />
             )}
-            <figcaption>Admit {admit}</figcaption>
           </figure>
 
           <div className="ticket__info">
-            <h1 className="ticket__title">{show}</h1>
-            <p className="ticket__subtitle">{subtitle}</p>
+            <div className="ticket__logo">
+              <h1 className="ticket__title" aria-label={show}>
+                <LogoTitle text={show} />
+              </h1>
+              <p className="ticket__subtitle">{subtitle}</p>
+            </div>
 
             <dl className="ticket__grid">
               <div>
@@ -76,12 +103,6 @@ export function Ticket({ details }: Props) {
                 <dd>{seats.join(" · ")}</dd>
               </div>
             </dl>
-
-            <ul className="ticket__seats" aria-label="Seats">
-              {seatLabels.map((s) => (
-                <li key={s}>{s}</li>
-              ))}
-            </ul>
           </div>
         </div>
 
@@ -98,22 +119,40 @@ export function Ticket({ details }: Props) {
       </div>
 
       <aside className="ticket__stub" aria-hidden="true">
-        <p className="ticket__stub-admit">
-          Admit <strong>{admit}</strong>
-        </p>
-        <p className="ticket__stub-show">{show}</p>
-        <dl className="ticket__stub-grid">
-          <div>
-            <dt>Row</dt>
-            <dd>{row}</dd>
+        <header className="ticket__stub-head">{venue}</header>
+        <div className="ticket__stub-body">
+          <p className="ticket__stub-show">
+            {show}
+            <span>{subtitle}</span>
+          </p>
+          <dl className="ticket__stub-grid">
+            <div className="ticket__stub-wide">
+              <dt>Date</dt>
+              <dd>{date}</dd>
+            </div>
+            <div>
+              <dt>Time</dt>
+              <dd>{time}</dd>
+            </div>
+            <div>
+              <dt>Section</dt>
+              <dd>{section}</dd>
+            </div>
+            <div>
+              <dt>Row</dt>
+              <dd>{row}</dd>
+            </div>
+            <div>
+              <dt>Seats</dt>
+              <dd>{seats.join(", ")}</dd>
+            </div>
+          </dl>
+          <MarmaladeStamp className="ticket__stamp" />
+          <div className="ticket__stub-barcode">
+            <Barcode value={reference} />
+            <span>{reference}</span>
           </div>
-          <div>
-            <dt>Seats</dt>
-            <dd>{seats.join(", ")}</dd>
-          </div>
-        </dl>
-        <Barcode className="ticket__stub-barcode" value={reference} vertical />
-        <span className="ticket__stub-ref">{reference}</span>
+        </div>
       </aside>
     </article>
   );
