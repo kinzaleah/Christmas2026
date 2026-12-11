@@ -1,0 +1,25 @@
+﻿:root {
+  color-scheme: dark;
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(ellipse at 50% 120%, rgba(255, 210, 120, 0.18), transparent 60%),
+    radial-gradient(ellipse at 50% -20%, #1b3a6b, transparent 60%),
+    #0b1630;
+  background-attachment: fixed;
+}
+
+@media print {
+  body {
+    background: #fff;
+  }
+}
