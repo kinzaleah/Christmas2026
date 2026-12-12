@@ -675,8 +675,8 @@
     width: min(100%, 1320px);
     grid-template-columns: repeat(15, minmax(0, 1fr));
     grid-template-areas:
-      "view view view view view view view view view food food food food food food"
-      "travel travel travel travel travel reviews reviews reviews reviews reviews music music music music music";
+      "view view view view view view view view view music music music music music music"
+      "travel travel travel travel travel food food food food food reviews reviews reviews reviews reviews";
     gap: 1rem;
   }
 
@@ -727,6 +727,10 @@
 
   .dest-option__from {
     display: none;
+  }
+
+  .food-options {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
   .dest-option {
