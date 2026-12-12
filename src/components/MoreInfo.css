@@ -731,6 +731,15 @@
 
   .food-options {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin-top: 0.15rem;
+  }
+
+  .info__card .food-step2 {
+    margin-top: 0.9rem;
+  }
+
+  .food-result {
+    margin-top: 0.7rem;
   }
 
   .dest-option {

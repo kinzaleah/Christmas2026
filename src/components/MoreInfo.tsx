@@ -385,7 +385,12 @@ function FoodSpots({
 
   return (
     <>
-      <p className="info__link-heading" id="food-label"></p>
+      <p className="info__link-heading">
+        <strong>Kinza's peri-peri pit stop</strong>
+      </p>
+      <p className="info__link-heading" id="food-label">
+        1. Where are you eating?
+      </p>
       <div
         className="food-options"
         role="radiogroup"
@@ -407,6 +412,14 @@ function FoodSpots({
           );
         })}
       </div>
+
+      <p className="info__link-heading food-step2">
+        {!spot
+          ? "2. Pick a station above to see the nearest Nando's and how long it takes to walk there and on to the Savoy."
+          : spot.walkToSavoy
+            ? `2. Hop off at ${spot.label}, walk to Nando's for dinner, then stroll on to the Savoy. Tap a step to open the walking route in Google Maps.`
+            : "2. Eat in Uxbridge before you set off. Here's the journey from Nando's to the Savoy, using the station you picked in the TfL section."}
+      </p>
 
       {spot && (
         <div className="food-result" aria-live="polite">
