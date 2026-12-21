@@ -44,6 +44,27 @@
   letter-spacing: 0.08em;
 }
 
+.info__title-link {
+  all: unset;
+  display: inline-block;
+  cursor: pointer;
+}
+
+.info__title {
+  transition: filter 0.2s, scale 0.2s;
+}
+
+.info__title:has(.info__title-link:hover) {
+  filter: brightness(1.15);
+  scale: 1.03;
+}
+
+.info__title-link:focus-visible {
+  outline: 3px dashed #ffd970;
+  outline-offset: 6px;
+  border-radius: 6px;
+}
+
 .info__meta,
 .info__address {
   margin: 0;

@@ -294,8 +294,10 @@ export function Present({ onOpened }: Props) {
         </svg>
 
         <span className="present__tag" aria-hidden="true">
-          <span>Tap to</span>
-          <strong>unwrap!</strong>
+          <span className="present__tag-card">
+            <span>Tap to</span>
+            <strong>unwrap!</strong>
+          </span>
         </span>
       </button>
     </div>

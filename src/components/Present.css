@@ -79,23 +79,60 @@
   transform-origin: 50% 100%;
 }
 
-/* ---------- Gift tag ---------- */
+/* ---------- Gift tag, tied to the bow by a string ---------- */
 .present__tag {
+  --hang: 58deg;
+
   position: absolute;
-  right: -10%;
-  top: 56%;
+  /* Pinned to the knot of the bow */
+  left: 51.5%;
+  top: 26.5%;
+  display: flex;
+  align-items: center;
+  transform-origin: 0 50%;
+  rotate: var(--hang);
+  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4));
+  animation: swing 2.4s ease-in-out infinite;
+}
+
+/* The string */
+.present__tag::before {
+  content: '';
+  width: clamp(28px, 10vw, 44px);
+  height: 2px;
+  margin-right: -6px;
+  background: #b3122e;
+  border-radius: 2px;
+}
+
+.present__tag-card {
+  position: relative;
   display: grid;
   place-items: center;
-  padding: 0.45rem 0.7rem 0.45rem 1.2rem;
+  padding: 0.4rem 0.7rem 0.4rem 1.35rem;
   background: #fffaf0;
   color: #b3122e;
   font-family: 'Mountains of Christmas', cursive;
   font-size: clamp(0.85rem, 3.5vw, 1.1rem);
   line-height: 1.05;
   clip-path: polygon(18% 0, 100% 0, 100% 100%, 18% 100%, 0 50%);
-  filter: drop-shadow(0 3px 3px rgba(0, 0, 0, 0.4));
+  /* Tilt the card back from the steep string so the text stays readable */
   transform-origin: 0 50%;
-  animation: swing 2.4s ease-in-out infinite;
+  rotate: calc(18deg - var(--hang));
+}
+
+/* Punched hole the string loops through */
+.present__tag-card::before {
+  content: '';
+  position: absolute;
+  left: 0.45rem;
+  top: 50%;
+  width: 6px;
+  height: 6px;
+  translate: 0 -50%;
+  border-radius: 50%;
+  background: #1c2540;
+  box-shadow: 0 0 0 1.5px #b3122e;
 }
 
 .present__tag strong {
@@ -200,8 +237,8 @@
 }
 
 @keyframes swing {
-  0%, 100% { rotate: -8deg; }
-  50% { rotate: 6deg; }
+  0%, 100% { rotate: calc(var(--hang) - 6deg); }
+  50% { rotate: calc(var(--hang) + 6deg); }
 }
 
 @keyframes shake {
@@ -214,7 +251,7 @@
 }
 
 @keyframes tag-drop {
-  to { translate: 20px 120px; rotate: 50deg; opacity: 0; }
+  to { translate: 20px 120px; rotate: 80deg; opacity: 0; }
 }
 
 @keyframes bow-pop {

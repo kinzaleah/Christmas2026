@@ -9,9 +9,9 @@ export const ticketDetails = {
   section: "Stalls",
   row: "Q",
   seats: [14, 15, 16],
-  reference: "SAV-PAD-MOOMIN",
+  reference: "MOOMIN-MARMALADE",
   /** Optional: put a photo in /public (e.g. public/paddington.jpg) and set this to '/paddington.jpg'. */
-  imageUrl: '/PaddingtonMusicalPoster.jpeg' as string | undefined,
+  imageUrl: "/PaddingtonMusicalPoster.jpeg" as string | undefined,
 };
 
 export type TicketDetails = typeof ticketDetails;

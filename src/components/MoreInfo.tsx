@@ -46,8 +46,8 @@ const destinations: Destination[] = [
     id: "1000045",
     name: "Charing Cross",
     short: "Charing Cross",
-    duration: "approx 1 hr",
-    tubeMins: 60,
+    duration: "approx 1 hr 4 mins",
+    tubeMins: 64,
     walkToSavoyMins: 6,
     mapsName: "Charing Cross Station, London",
   },
@@ -55,8 +55,8 @@ const destinations: Destination[] = [
     id: "1000254",
     name: "Waterloo",
     short: "Waterloo",
-    duration: "approx 56 mins",
-    tubeMins: 56,
+    duration: "approx 58 mins",
+    tubeMins: 58,
     walkToSavoyMins: 17,
     mapsName: "Waterloo Station, London",
   },
@@ -64,8 +64,8 @@ const destinations: Destination[] = [
     id: "1000056",
     name: "Covent Garden Underground Station",
     short: "Covent Garden",
-    duration: "approx 1 hr 10 mins",
-    tubeMins: 70,
+    duration: "approx 1 hr 13 mins",
+    tubeMins: 73,
     walkToSavoyMins: 6,
     mapsName: "Covent Garden Underground Station, London",
   },
@@ -625,7 +625,14 @@ export function MoreInfo({ details, onBack }: Props) {
       <header className="info__header">
         <p className="info__eyebrow">Your night out</p>
         <h1 className="info__title">
-          {show} <span>{subtitle}</span>
+          <button
+            type="button"
+            className="info__title-link"
+            onClick={onBack}
+            title="Back to ticket"
+          >
+            {show} <span>{subtitle}</span>
+          </button>
         </h1>
         <p className="info__meta">
           {venue} · {date} · {time} · Row {row}, seats {seats.join(", ")}
