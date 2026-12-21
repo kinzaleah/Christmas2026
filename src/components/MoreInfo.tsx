@@ -429,7 +429,7 @@ function FoodSpots({
             target="_blank"
             rel="noopener noreferrer"
           >
-            <img className="food-result__logo" src="/nandos.png" alt="" />
+            <img className="food-result__logo" src={`${import.meta.env.BASE_URL}nandos.png`} alt="" />
             <span className="food-result__text">
               <strong>{spot.nandos.name} ↗</strong>
               <span>{spot.nandos.address}</span>
@@ -579,7 +579,11 @@ function buildSections(
     {
       id: "travel",
       icon: (
-        <img className="info__icon-img" src="/_89976894_89976893.jpg" alt="" />
+        <img
+          className="info__icon-img"
+          src={`${import.meta.env.BASE_URL}_89976894_89976893.jpg`}
+          alt=""
+        />
       ),
       title: "TFL - Moomin style",
       body: (
