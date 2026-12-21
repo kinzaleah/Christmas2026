@@ -386,7 +386,7 @@ function FoodSpots({
   return (
     <>
       <p className="info__link-heading">
-        <strong>Kinza's peri-peri pit stop</strong>
+        <strong>Our peri-peri pit stop</strong>
       </p>
       <p className="info__link-heading" id="food-label">
         1. Where are you eating?
@@ -448,8 +448,8 @@ function FoodSpots({
                   🚶 {spot.label} station → Nando's
                 </a>
                 <span>
-                  {spot.walkFromStation.mins} mins · {spot.walkFromStation.miles}{" "}
-                  mi
+                  {spot.walkFromStation.mins} mins ·{" "}
+                  {spot.walkFromStation.miles} mi
                 </span>
               </li>
             )}
@@ -577,23 +577,6 @@ function buildSections(
       ),
     },
     {
-      id: "music",
-      icon: "🎵",
-      title: "Get in the mood",
-      wide: true,
-      body: (
-        <iframe
-          className="spotify-embed"
-          title="Paddington The Musical (Original Cast Recording) on Spotify"
-          src={`https://open.spotify.com/embed/album/${SPOTIFY_ALBUM_ID}?utm_source=generator`}
-          width="100%"
-          height="560"
-          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-          loading="lazy"
-        />
-      ),
-    },
-    {
       id: "travel",
       icon: (
         <img className="info__icon-img" src="/_89976894_89976893.jpg" alt="" />
@@ -613,10 +596,21 @@ function buildSections(
       body: <FoodSpots tubeDestination={destination} />,
     },
     {
-      id: "reviews",
-      icon: "⭐",
-      title: "Reviews",
-      body: "What the critics and audiences are saying — coming soon.",
+      id: "music",
+      icon: "🎵",
+      title: "Get in the mood",
+      wide: true,
+      body: (
+        <iframe
+          className="spotify-embed"
+          title="Paddington The Musical (Original Cast Recording) on Spotify"
+          src={`https://open.spotify.com/embed/album/${SPOTIFY_ALBUM_ID}?utm_source=generator`}
+          width="100%"
+          height="352"
+          allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+          loading="lazy"
+        />
+      ),
     },
   ];
 }

@@ -143,7 +143,8 @@
   font-family: 'Segoe UI Symbol', 'Noto Music', 'DejaVu Sans', serif;
   font-size: var(--size);
   color: var(--colour);
-  text-shadow: 0 0 8px rgba(255, 220, 120, 0.9);
+  /* Soft light halo keeps black notes visible against the night sky */
+  text-shadow: 0 0 6px rgba(255, 236, 170, 0.95), 0 0 14px rgba(255, 220, 120, 0.7);
 }
 /* ---------- Unwrapping sequence ---------- */
 .present.is-unwrapping {

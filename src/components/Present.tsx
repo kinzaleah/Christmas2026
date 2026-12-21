@@ -31,6 +31,12 @@ const RIGHT = FRONT.x + FRONT.w;
 const BOTTOM = FRONT.y + FRONT.h;
 const RIBBON_X = FRONT.x + (FRONT.w - RIBBON) / 2;
 const SIDE = pts([RIGHT, FRONT.y], back([RIGHT, FRONT.y], DEPTH), back([RIGHT, BOTTOM], DEPTH), [RIGHT, BOTTOM]);
+// Open top, seen once the lid is off: the inside back wall and inside left wall.
+const [BACK_X0, BACK_Y] = back([FRONT.x, FRONT.y], DEPTH);
+const [BACK_X1] = back([RIGHT, FRONT.y], DEPTH);
+const OPENING = pts([FRONT.x, FRONT.y], [BACK_X0, BACK_Y], [BACK_X1, BACK_Y], [RIGHT, FRONT.y]);
+const INSIDE_LEFT = pts([FRONT.x, FRONT.y], [BACK_X0, BACK_Y], [BACK_X0, FRONT.y]);
+const INSIDE_BACK = pts([BACK_X0, BACK_Y], [BACK_X1, BACK_Y], [RIGHT, FRONT.y], [BACK_X0, FRONT.y]);
 const SIDE_RIBBON = pts(
   back([RIGHT, FRONT.y], DEPTH, 0.42),
   back([RIGHT, FRONT.y], DEPTH, 0.58),
@@ -171,10 +177,10 @@ const particles = (
       "--y": `${-(140 + scatter(i, 9) * 200)}px`,
       "--fall": `${kind === "note" ? -40 - scatter(i, 10) * 60 : 80 + scatter(i, 10) * 140}px`,
       "--rot": `${(scatter(i, 11) - 0.5) * (kind === "confetti" ? 1080 : 120)}deg`,
-      "--size": `${kind === "star" ? 16 + scatter(i, 12) * 16 : kind === "note" ? 26 + scatter(i, 12) * 16 : 7 + scatter(i, 12) * 6}px`,
+      "--size": `${kind === "star" ? 16 + scatter(i, 12) * 16 : kind === "note" ? 42 + scatter(i, 12) * 22 : 7 + scatter(i, 12) * 6}px`,
       "--delay": `${1150 + scatter(i, 13) * 650}ms`,
       "--dur": `${1300 + scatter(i, 14) * 700}ms`,
-      "--colour": kind === "note" ? (i % 2 ? "#ffe9a8" : "#ffffff") : CONFETTI_COLOURS[i % CONFETTI_COLOURS.length],
+      "--colour": kind === "note" ? "#000" : CONFETTI_COLOURS[i % CONFETTI_COLOURS.length],
     } as CSSProperties,
   };
 });
@@ -217,12 +223,21 @@ export function Present({ onOpened }: Props) {
               <stop offset="0" stopColor="#fff3c4" />
               <stop offset="1" stopColor="#e0a93a" />
             </linearGradient>
+            <linearGradient id="inside-back" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stopColor="#e9b24a" />
+              <stop offset="1" stopColor="#7a4a10" />
+            </linearGradient>
           </defs>
 
           <g stroke={OUTLINE} strokeWidth="4" strokeLinejoin="round">
             {/* Golden inside, revealed as the paper tears away */}
             <rect x={FRONT.x} y={FRONT.y} width={FRONT.w} height={FRONT.h} fill="url(#inside)" />
             <polygon points={SIDE} fill="#d89a2c" />
+            <g stroke="none">
+              <polygon points={INSIDE_BACK} fill="url(#inside-back)" />
+              <polygon points={INSIDE_LEFT} fill="#9c6418" />
+            </g>
+            <polygon points={OPENING} fill="none" />
 
             {/* Wrapping paper */}
             <g stroke="none">
